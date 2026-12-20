@@ -1,0 +1,9 @@
+{
+  "name": "fragranza-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prototipo statico per esplorare e salvare fragranze",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

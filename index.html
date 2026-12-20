@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f4ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Fragranza">
+    <meta
+      name="description"
+      content="Trova una fragranza in sintonia con il tuo umore, le tue occasioni e le tue preferenze."
+    >
+    <title>Fragranza — trova il profumo in sintonia con te</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fragranza, pagina iniziale" data-view="discover">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span>fragranza</span>
+      </a>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <button class="nav-link is-active" type="button" data-view="discover">Scopri</button>
+        <button class="nav-link" type="button" data-view="collection">
+          La mia collezione <span class="nav-count" id="collection-count">0</span>
+        </button>
+      </nav>
+      <span class="topbar-note">Un piccolo rituale, tutto tuo</span>
+    </header>
+
+    <main>
+      <section class="view" id="discover-view">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Il tuo momento, la tua fragranza</p>
+            <h1>Come vuoi<br><em>sentirti oggi?</em></h1>
+            <p class="hero-intro">
+              Parti da un’emozione, un’occasione o una nota che ami.
+              Ti aiutiamo a esplorare, senza fretta.
+            </p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun-disc"></div>
+            <div class="bottle">
+              <div class="bottle-cap"></div>
+              <div class="bottle-neck"></div>
+              <div class="bottle-body"><span>essenza<br>personale</span></div>
+            </div>
+            <span class="art-leaf leaf-one"></span>
+            <span class="art-leaf leaf-two"></span>
+            <span class="art-sparkle sparkle-one">✳</span>
+            <span class="art-sparkle sparkle-two">✦</span>
+          </div>
+        </section>
+
+        <section class="finder-panel" aria-labelledby="finder-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">La tua ricerca</p>
+              <h2 id="finder-title">Segui il tuo naso</h2>
+            </div>
+            <button class="text-button" id="clear-filters" type="button">Azzera filtri</button>
+          </div>
+
+          <div class="form-grid">
+            <fieldset class="field-group">
+              <legend>Che atmosfera cerchi?</legend>
+              <div class="choice-list" id="mood-choices">
+                <button class="choice-chip" type="button" data-mood="calma" aria-pressed="false">Calma</button>
+                <button class="choice-chip" type="button" data-mood="energia" aria-pressed="false">Energia</button>
+                <button class="choice-chip" type="button" data-mood="sicurezza" aria-pressed="false">Sicurezza</button>
+                <button class="choice-chip" type="button" data-mood="romanticismo" aria-pressed="false">Romanticismo</button>
+                <button class="choice-chip" type="button" data-mood="leggerezza" aria-pressed="false">Leggerezza</button>
+              </div>
+            </fieldset>
+
+            <label class="field-group" for="occasion-filter">
+              <span class="field-label">Per quale occasione?</span>
+              <select id="occasion-filter">
+                <option value="">Qualsiasi occasione</option>
+                <option value="quotidiano">Tutti i giorni</option>
+                <option value="lavoro">Lavoro</option>
+                <option value="serata">Serata</option>
+                <option value="relax">Relax</option>
+                <option value="speciale">Occasione speciale</option>
+              </select>
+            </label>
+
+            <label class="field-group" for="ingredient-filter">
+              <span class="field-label">Cerca una nota o un ingrediente</span>
+              <input id="ingredient-filter" type="search" placeholder="Es. rosa, cedro, vaniglia">
+            </label>
+
+            <label class="field-group" for="avoid-filter">
+              <span class="field-label">Ingredienti da escludere</span>
+              <input id="avoid-filter" type="text" placeholder="Separali con una virgola">
+            </label>
+          </div>
+          <p class="filter-hint">
+            Le esclusioni confrontano solo gli ingredienti dichiarati nel catalogo demo.
+            Verifica sempre l’etichetta del prodotto.
+          </p>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-title">
+          <div class="section-heading results-heading">
+            <div>
+              <p class="eyebrow" id="results-eyebrow">Una selezione per te</p>
+              <h2 id="results-title">Da annusare con calma</h2>
+            </div>
+            <label class="catalog-search">
+              <span class="sr-only">Cerca nel catalogo</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="catalog-search" type="search" placeholder="Cerca un profumo">
+            </label>
+          </div>
+          <p class="results-summary" id="results-summary" aria-live="polite"></p>
+          <div class="perfume-grid" id="perfume-grid"></div>
+          <div class="empty-state hidden" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <h3>Nessuna fragranza trovata</h3>
+            <p>Prova a cambiare una preferenza o a rimuovere un ingrediente da escludere.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="view hidden" id="collection-view">
+        <section class="collection-hero">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Il tuo piccolo archivio olfattivo</p>
+          <h1>La tua <em>collezione.</em></h1>
+          <p class="hero-intro">I profumi che ti accompagnano e quelli che aspettano di farsi conoscere.</p>
+          <div class="collection-tabs" role="group" aria-label="Filtra la collezione">
+            <button class="collection-tab is-active" type="button" data-collection="all">Tutti</button>
+            <button class="collection-tab" type="button" data-collection="owned">Li possiedo</button>
+            <button class="collection-tab" type="button" data-collection="wishlist">Da provare</button>
+          </div>
+        </section>
+        <section class="results-section collection-results" aria-labelledby="collection-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Salvati da te</p>
+              <h2 id="collection-title">I tuoi preferiti</h2>
+            </div>
+          </div>
+          <div class="perfume-grid" id="collection-grid"></div>
+          <div class="empty-state" id="collection-empty">
+            <span class="empty-icon" aria-hidden="true">♡</span>
+            <h3>La tua collezione inizia qui</h3>
+            <p>Salva una fragranza da “Scopri” e la ritroverai in questa pagina.</p>
+            <button class="button button-dark" type="button" data-view="discover">Esplora i profumi</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Creato per esplorare, non per definire. Le emozioni sono personali: i suggerimenti sono ispirazioni.</p>
+      <p class="safety-note">
+        <strong>Nota ingredienti:</strong> i profumi presenti sono esempi inventati e i loro ingredienti sono
+        dimostrativi, non formule reali. Le informazioni sulle fragranze non sostituiscono l’etichetta,
+        il parere di un professionista o una verifica per allergie.
+      </p>
+    </footer>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Chiudi dettagli">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
